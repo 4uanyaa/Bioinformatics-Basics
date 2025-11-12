@@ -1,0 +1,24 @@
+def gc_content(dna_sequence):
+  "Calculating GC content % of DNA sequence"
+  dna_sequence = dna_sequence.upper()
+  gc_count = dna_sequence.count('G') + dna_sequence.count('C')
+  return (gc_count/len(dna_sequence))*100 if dna_sequence else 0
+
+def reverse_complement(dna_sequence):
+    "Reverse complement of DNA sequence"
+    complement = {'A':'T', 'T':'A', 'G':'C', 'C':'G', 'N':'N'}
+    return ''.join(complement[base] for base in dna_sequence.upper()[::-1])
+
+def transcribe_dna_rna(dna_sequence):
+      "Transcribing DNA to RNA (T -> U)"
+      return dna_sequence.upper().replace('T','U')
+
+#example
+if _name_ == "_main_":
+        test_seq ='TCATGCATGCATGCAAGTAGCTA'
+
+        print(f"Sequence: {test_seq}")
+        print(f"GC content: {gc_content(test_seq:.2f}%}")
+        print(f"Reverse Complement: {reverse_complement(test_seq)}")
+        print(f"RNA Transcript: {transcribe_dna_rna(test_seq)}")
+
